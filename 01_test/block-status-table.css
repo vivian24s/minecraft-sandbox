@@ -1,0 +1,34 @@
+/* block-status-table.css */
+:root{--wrap:1100px; --accent:#2b7a78; --muted:#666}
+*{box-sizing:border-box}
+body{font-family:system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans JP", "Yu Gothic UI", sans-serif; margin:0; color:#111}
+.wrap{max-width:var(--wrap); margin:20px auto; padding:18px}
+h1{margin:0 0 12px}
+.controls{display:flex; gap:8px; margin-bottom:10px}
+.controls input{flex:1; padding:8px 10px; border:1px solid #ddd; border-radius:6px}
+.controls button{padding:8px 12px; border-radius:6px; background:var(--accent); color:#fff; border:none}
+.table-wrap{overflow:auto; border:1px solid #eee; border-radius:8px}
+table{width:100%; border-collapse:collapse; min-width:760px}
+thead th{background:#f5f7f6; text-align:left; padding:10px 12px; font-weight:700; border-bottom:1px solid #e6e6e6}
+tbody td{padding:10px 12px; border-bottom:1px solid #f1f1f1}
+tbody tr:nth-child(even){background:#fff}
+.note{color:var(--muted); margin-top:12px}
+
+@media (max-width:720px){
+  .wrap{padding:12px}
+  table{min-width:600px}
+}
+
+/* Mobile-friendly card view: hide header and show each row as a stacked card */
+@media (max-width:720px){
+  thead{display:none}
+  table, tbody, tr, td{display:block; width:100%}
+  tbody tr{margin-bottom:12px; border:1px solid #eee; border-radius:8px; padding:10px; background:#fff}
+  tbody td{display:flex; justify-content:space-between; padding:6px 0; border-bottom:none}
+  tbody td + td{margin-top:6px}
+  tbody td::before{content:attr(data-label); font-weight:700; color:var(--muted); margin-right:8px}
+
+  /* make controls easier to tap */
+  .controls input{font-size:16px; padding:12px 10px}
+  .controls button{font-size:16px; padding:12px}
+}

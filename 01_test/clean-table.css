@@ -1,0 +1,90 @@
+/* ================================================================================ */
+/* タイトル：テーマ関係なく必要な設定
+/* 用途　　：
+/* 備考　　：
+/* ================================================================================ */
+/* 画像の位置 */
+td img{
+	vertical-align:middle;
+}
+
+/* ================================================================================ */
+/* タイトル：テーブル一覧
+/* 用途　　：
+/* 備考　　：すべてのテーブルで使用したい
+/* ================================================================================ */
+.table-multiple-columns table{
+	width:auto;
+}
+.table-multiple-columns th{
+	width:auto;
+	height:38px;
+	border:solid 1px #000000!important;
+	background: #4472C4!important;
+	color:#ffffff;
+	text-align:center;
+	color:white!important;
+	vertical-align: middle;
+	padding: .0em .0em;
+}
+.table-multiple-columns td{
+	width:auto;
+	height:38px;
+	border:solid 1px #000000!important;
+	vertical-align: middle;
+	padding: .0em .5em;
+}
+.table-note {
+    font-size: 85%;
+    color: gray;
+	margin: 0;
+    position: relative;
+    top: -24px; /* div を上に移動 */
+}
+
+/* 横スクロールを有効にするテーブル用クラス
+	 テーブルが親要素幅を超えるときに横スクロールさせる */
+.h-scroll-table{
+	display: block; /* 親の幅を無視して横に伸ばせるようにする */
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+	width: 100%;
+}
+.h-scroll-table caption{caption-side:top}
+
+.h-scroll-table th{ white-space:nowrap }
+
+/* データセルは折り返し禁止（nowrap）に戻す */
+.table-multiple-columns.h-scroll-table td{ white-space:nowrap }
+
+/* テーブルの自然幅を尊重して必要なときだけ横スクロールを発生させる */
+.table-multiple-columns.h-scroll-table table{ min-width: max-content }
+
+/* 画像をアイコンサイズで固定し、テキストは右側で折り返さず横スクロールで処理する */
+.table-multiple-columns.h-scroll-table td a{ display:inline-flex; align-items:center;  }
+/* Make image a fixed, non-shrinking flex item so it contributes to cell min-width */
+.table-multiple-columns.h-scroll-table td a img{
+	display:block; width:32px; height:32px; object-fit:contain; margin:0;
+	flex: 0 0 32px; /* do not shrink or grow; reserve 32px space */
+	-webkit-flex: 0 0 32px; /* iOS Safari fallback */
+	min-width:32px; max-width:32px; /* strictly reserve 32px so it can't overflow */
+}
+.table-multiple-columns.h-scroll-table td img:not(a img){
+	/* fallback for img outside links */
+	width:32px; height:32px; object-fit:contain; display:inline-block; margin:0;
+}
+
+
+/* 小画面でテーブルが横スクロール可能であることを示す左側のヒント */
+@media (max-width:720px){
+	/* ヒントは .h-scroll-table が付いているテーブルのときだけ表示 */
+	.table-multiple-columns.h-scroll-table{position:relative}
+	.table-multiple-columns.h-scroll-table::before{
+		content: '← 横にスクロール →';
+		position:absolute; left:8px; top:8px;
+		background: rgba(0,0,0,0.6); color:#fff; font-size:12px;
+		padding:6px 10px; border-radius:999px; pointer-events:none; z-index:30;
+		box-shadow:0 2px 6px rgba(0,0,0,0.12);
+		opacity:0.95;
+	}
+}

@@ -1,0 +1,67 @@
+/* black-button.css
+   シンプルでアクセシブルな黒いボタン風リンクのスタイル
+*/
+
+.btn-black {
+  display: inline-flex; /* 横並びで中央揃え */
+  align-items: center;   /* 縦方向中央揃え */
+  gap: 10px;            /* アイコンとテキストの間隔 */
+  background: #111; /* メインの黒 */
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1;
+  box-shadow: none;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.12s ease;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.btn-black:hover {
+  background: #222;
+  transform: translateY(-1px);
+  box-shadow: none;
+}
+
+.btn-black:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn-black:focus {
+  outline: 3px solid rgba(255,255,255,0.08);
+  outline-offset: 3px;
+}
+
+/* サイズ */
+.btn-sm { padding: 6px 10px; font-size: 13px; }
+.btn-lg { padding: 12px 20px; font-size: 15px; }
+
+/* アイコン付き（任意） */
+/* Generic icon (SVG or IMG) inside the button */
+.btn-black .icon { 
+  width: 32px;
+  height: 32px;
+  margin-right: 10px;
+  vertical-align: middle;
+  flex-shrink: 0; /* アイコンが縮まないように */
+}
+
+/* 無効状態 */
+.btn-black[aria-disabled="true"], .btn-black.disabled {
+  opacity: 0.45;
+  pointer-events: none;
+  transform: none;
+  box-shadow: none;
+}
+
+/* PNG 画像アイコン用: 強制サイズと縦位置を安定させる */
+.btn-black img.icon {
+  /* PNG-specific override (kept for compatibility) */
+  width: 32px;
+  height: 32px;
+  margin-right: 10px;
+  vertical-align: -6px;
+}

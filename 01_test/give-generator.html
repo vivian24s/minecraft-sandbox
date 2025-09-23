@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Give コマンドジェネレータ モック</title>
+  <link rel="stylesheet" href="give-generator.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <h1>Give コマンドジェネレータ</h1>
+      <p class="subtitle">Minecraft 用の /give コマンドを簡単に作るツール（デザインモック）</p>
+    </header>
+
+    <form class="form" autocomplete="off">
+        <div class="panel-content">
+
+          <div>
+            <h3 class="section-title">基本設定</h3>
+
+            <div class="basic-grid cols-2">
+              <div class="g-label">ターゲット</div>
+              <div class="g-control">
+                <input id="target" name="target" type="text" placeholder="@p / プレイヤー名" value="@p" class="input" />
+              </div>
+
+              <div class="g-label">アイテム</div>
+              <div class="g-control">
+                  <select id="item" class="select">
+                    <option>minecraft:stone</option>
+                    <option>minecraft:diamond_sword</option>
+                    <option>minecraft:enchanted_book</option>
+                  </select>
+              </div>
+
+              <div class="g-label">個数</div>
+              <div class="g-control">
+                <input id="count" type="number" min="1" value="1" class="input" />
+              </div>
+
+            </div>
+          </div>
+
+          <div>
+            <!-- placeholder for ad / promotional area -->
+            <div class="section">
+              <div style="background:linear-gradient(90deg,#f8fbff,#eef6ff);border:1px dashed rgba(11,61,97,0.06);padding:12px;border-radius:8px;color:var(--muted)">広告エリア（右上）</div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="section-title">コンポーネント設定</h3>
+
+            <div class="components-scroll">
+            <div class="basic-grid" style="grid-template-columns: 30px 150px auto">
+
+              <div class="components-header">
+                <div class="g-label">No.</div>
+                <div class="g-label">コンポーネント</div>
+                <div class="g-label">補足</div>
+              </div>
+
+              <div class="g-control">
+                1
+              </div>
+              <div class="g-control">
+                <button type="button" class="comp-btn" data-comp="attribute_modifiers">attribute_modifiers</button>
+              </div>
+              <div class="g-note">
+                属性補正
+              </div>
+
+              <div class="g-control">
+                2
+              </div>
+              <div class="g-control">
+                <button type="button" class="comp-btn" data-comp="banner_patterns">banner_patterns</button>
+              </div>
+              <div class="g-note">
+                盾と旗専用コンポーネント
+              </div>
+
+              <div class="g-control">
+                3
+              </div>
+              <div class="g-control">
+                <button type="button" class="comp-btn" data-comp="base_color">base_color</button>
+              </div>
+              <div class="g-note">
+                盾専用コンポーネント
+              </div>
+
+              <div class="g-control">
+                4
+              </div>
+              <div class="g-control">
+                <button type="button" class="comp-btn" data-comp="bees">bees</button>
+              </div>
+              <div class="g-note">
+                ハチの巣、巣箱専用コンポーネント
+              </div>
+
+              <div class="g-control">
+                5
+              </div>
+              <div class="g-control">
+                <button type="button" class="comp-btn" data-comp="block_entity_data">block_entity_data</button>
+              </div>
+              <div class="g-note">
+                ハチの巣、巣箱専用コンポーネント
+              </div>
+
+              <div class="g-control">
+                6
+              </div>
+              <div class="g-control">
+                <button type="button" class="comp-btn" data-comp="block_state">block_state</button>
+              </div>
+              <div class="g-note">
+                ハチの巣、巣箱専用コンポーネント
+              </div>
+
+              <div class="g-control">
+                7
+              </div>
+              <div class="g-control">
+                <button type="button" class="comp-btn" data-comp="blocks_attacks">blocks_attacks</button>
+              </div>
+              <div class="g-note">
+                ハチの巣、巣箱専用コンポーネント
+              </div>
+
+              <div class="g-control">
+                8
+              </div>
+              <div class="g-control">
+                <button type="button" class="comp-btn" data-comp="break_sound">break_sound</button>
+              </div>
+              <div class="g-note">ブロック破壊時のサウンド</div>
+
+              <div class="g-control">
+                9
+              </div>
+              <div class="g-control">
+                <button type="button" class="comp-btn" data-comp="bucket_entity_data">bucket_entity_data</button>
+              </div>
+              <div class="g-note">バケツに入れたエンティティのデータ</div>
+
+              <div class="g-control">
+                10
+              </div>
+              <div class="g-control">
+                <button type="button" class="comp-btn" data-comp="bundle_contents">bundle_contents</button>
+              </div>
+              <div class="g-note">バンドルの中身</div>
+
+              <div class="g-control">
+                11
+              </div>
+              <div class="g-control">
+                <button type="button" class="comp-btn" data-comp="can_break">can_break</button>
+              </div>
+              <div class="g-note">壊せるブロックの指定</div>
+
+              <div class="g-control">
+                12
+              </div>
+              <div class="g-control">
+                <button type="button" class="comp-btn" data-comp="can_place_on">can_place_on</button>
+              </div>
+              <div class="g-note">置けるブロックの指定</div>
+
+              <div class="g-control">
+                13
+              </div>
+              <div class="g-control">
+                <button type="button" class="comp-btn" data-comp="charged_projectiles">charged_projectiles</button>
+              </div>
+              <div class="g-note">チャージされた投射物設定</div>
+
+              <div class="g-control">
+                14
+              </div>
+              <div class="g-control">
+                <button type="button" class="comp-btn" data-comp="container">container</button>
+              </div>
+              <div class="g-note">コンテナ関連</div>
+
+              <div class="g-control">
+                15
+              </div>
+              <div class="g-control">
+                <button type="button" class="comp-btn" data-comp="container_loot">container_loot</button>
+              </div>
+              <div class="g-note">コンテナのルート設定</div>
+
+              <div class="g-control">**</div>
+              <div class="g-control"><button type="button" class="comp-btn" data-comp="">*****</button></div>
+              <div class="g-note">*****</div>
+
+              <div class="g-control">**</div>
+              <div class="g-control"><button type="button" class="comp-btn" data-comp="">*****</button></div>
+              <div class="g-note">*****</div>
+
+              <div class="g-control">**</div>
+              <div class="g-control"><button type="button" class="comp-btn" data-comp="">*****</button></div>
+              <div class="g-note">*****</div>
+
+              <div class="g-control">**</div>
+              <div class="g-control"><button type="button" class="comp-btn" data-comp="">*****</button></div>
+              <div class="g-note">*****</div>
+
+              <div class="g-control">**</div>
+              <div class="g-control"><button type="button" class="comp-btn" data-comp="">*****</button></div>
+              <div class="g-note">*****</div>
+
+            </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="section-title">コンポーネント詳細</h3>
+
+            <div class="component-details">
+              <section class="detail" data-component="attribute_modifiers">
+                <div class="basic-grid" style="grid-template-columns: 120px 50px 60px 130px">
+
+                  <div class="g-label">効果</div>
+                  <div class="g-label">レベル</div>
+                  <div class="g-label">効果秒数</div>
+                  <div class="g-label">アイコンパーティクル</div>
+
+                  <div class="g-label--sub">移動速度上昇</div>
+                  <div class="g-control"><input id="am-level-1" type="number" min="1" value="1" class="input" /></div>
+                  <div class="g-control"><input id="am-duration-1" type="number" min="1" value="1" class="input" /></div>
+                  <div class="g-control"><input id="am-particles-1" type="number" min="1" value="1" class="input" /></div>
+
+                  <div class="g-label--sub">移動速度上昇</div>
+                  <div class="g-control"><input id="am-level-2" type="number" min="1" value="1" class="input" /></div>
+                  <div class="g-control"><input id="am-duration-2" type="number" min="1" value="1" class="input" /></div>
+                  <div class="g-control"><input id="am-particles-2" type="number" min="1" value="1" class="input" /></div>
+
+                </div>
+
+                <div class="basic-grid" style="grid-template-columns: 120px 50px 60px 130px">
+
+                  <div class="g-label">効果</div>
+                  <div class="g-label">レベル</div>
+                  <div class="g-label">効果秒数</div>
+                  <div class="g-label">アイコンパーティクル</div>
+
+                  <div class="g-label--sub">移動速度低下</div>
+                  <div class="g-control"><input id="am-level-3" type="number" min="1" value="1" class="input" /></div>
+                  <div class="g-control"><input id="am-duration-3" type="number" min="1" value="1" class="input" /></div>
+                  <div class="g-control"><input id="am-particles-3" type="number" min="1" value="1" class="input" /></div>
+
+                  <div class="g-label--sub">移動速度上昇</div>
+                  <div class="g-control"><input id="am-level-4" type="number" min="1" value="1" class="input" /></div>
+                  <div class="g-control"><input id="am-duration-4" type="number" min="1" value="1" class="input" /></div>
+                  <div class="g-control"><input id="am-particles-4" type="number" min="1" value="1" class="input" /></div>
+
+                </div>
+              </section>
+
+              <section class="detail" data-component="banner_patterns">
+                <div class="section"><p>banner_patterns の詳細設定（ここに入力フィールドを追加してください）</p></div>
+              </section>
+
+              <section class="detail" data-component="base_color">
+                <div class="section"><p>base_color の詳細設定（ここに入力フィールドを追加してください）</p></div>
+              </section>
+
+              <section class="detail" data-component="bees">
+                <div class="section"><p>bees の詳細設定（ここに入力フィールドを追加してください）</p></div>
+              </section>
+
+              <section class="detail" data-component="block_entity_data">
+                <div class="section">
+                  <div class="label">Block Entity NBT</div>
+                  <textarea id="bed-nbt" class="input" style="min-height:96px;">{"CustomName":"\"Example\""}</textarea>
+                  <p class="label" style="margin-top:8px;color:var(--muted)">備考: NBT を JSON で入力</p>
+                </div>
+              </section>
+
+              <section class="detail" data-component="block_state">
+                <div class="section">
+                  <div class="basic-grid" style="grid-template-columns: 1fr 1fr; gap:8px;">
+                    <div class="g-label">state key</div>
+                    <div class="g-label">value</div>
+
+                    <div class="g-control"><input id="bs-key-1" class="input" placeholder="facing" /></div>
+                    <div class="g-control"><input id="bs-val-1" class="input" placeholder="north" /></div>
+
+                    <div class="g-control"><input id="bs-key-2" class="input" placeholder="powered" /></div>
+                    <div class="g-control"><input id="bs-val-2" class="input" placeholder="true" /></div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="detail" data-component="blocks_attacks">
+                <div class="section">
+                  <div class="label">対象ブロックリスト</div>
+                  <div class="basic-grid" style="grid-template-columns:1fr auto;gap:8px;align-items:center;">
+                    <input id="ba-block-1" class="input" placeholder="minecraft:stone" />
+                    <button type="button" class="btn">追加</button>
+                    <input id="ba-block-2" class="input" placeholder="minecraft:dirt" />
+                    <button type="button" class="btn">追加</button>
+                  </div>
+                  <p class="label" style="margin-top:8px;color:var(--muted)">例: ブロックが攻撃可能かどうかの制御リスト</p>
+                </div>
+              </section>
+              <section class="detail" data-component="break_sound">
+                <div class="section"><p>break_sound の詳細設定（ここに入力フィールドを追加してください）</p></div>
+              </section>
+
+              <section class="detail" data-component="bucket_entity_data">
+                <div class="section"><p>bucket_entity_data の詳細設定（ここに入力フィールドを追加してください）</p></div>
+              </section>
+
+              <section class="detail" data-component="bundle_contents">
+                <div class="section"><p>bundle_contents の詳細設定（ここに入力フィールドを追加してください）</p></div>
+              </section>
+
+              <section class="detail" data-component="can_break">
+                <div class="section"><p>can_break の詳細設定（ここに入力フィールドを追加してください）</p></div>
+              </section>
+
+              <section class="detail" data-component="can_place_on">
+                <div class="section"><p>can_place_on の詳細設定（ここに入力フィールドを追加してください）</p></div>
+              </section>
+
+              <section class="detail" data-component="charged_projectiles">
+                <div class="section"><p>charged_projectiles の詳細設定（ここに入力フィールドを追加してください）</p></div>
+              </section>
+
+              <section class="detail" data-component="container">
+                <div class="section"><p>container の詳細設定（ここに入力フィールドを追加してください）</p></div>
+              </section>
+
+              <section class="detail" data-component="container_loot">
+                <div class="section"><p>container_loot の詳細設定（ここに入力フィールドを追加してください）</p></div>
+              </section>
+            </div>
+          </div>
+
+          <div>
+            <!-- placeholder for ad / promotional area (left-bottom) -->
+            <div class="section">
+              <div style="background:linear-gradient(90deg,#fff8f0,#fff);border:1px dashed rgba(11,61,97,0.04);padding:12px;border-radius:8px;color:var(--muted)">広告エリア（左下）</div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="section-title">コマンド出力</h3>
+            <div class="section">
+              <div class="preview">/give @p minecraft:stone 1</div>
+              <div style="margin-top:8px;text-align:right">
+                <button type="button" class="btn">コピー</button>
+                <button type="button" class="btn">クリア</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+    </form>
+
+
+  </main>
+
+
+
+
+
+  </body>
+  <script>
+  (function(){
+    const btns = Array.from(document.querySelectorAll('.comp-btn'));
+    const details = Array.from(document.querySelectorAll('.detail'));
+
+    function showDetail(name){
+      details.forEach(d => d.classList.toggle('active', d.dataset.component === name));
+      btns.forEach(b => b.classList.toggle('active', b.dataset.comp === name));
+    }
+
+    btns.forEach(b => b.addEventListener('click', () => showDetail(b.dataset.comp)));
+
+    // initial
+    if(btns.length) showDetail(btns[0].dataset.comp);
+  })();
+  </script>
+
+  </html>

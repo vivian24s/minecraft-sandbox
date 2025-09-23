@@ -1,0 +1,60 @@
+/* block-page.css - シンプルなブロック/アイテム解説ページのスタイル */
+:root{
+  --bg:#fff;
+  --muted:#6b6b6b;
+  --accent:#2b7a78;
+  --card:#f7f7f8;
+  --radius:8px;
+  --wrap:1100px;
+}
+*{box-sizing:border-box}
+body{font-family:system-ui, -apple-system, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", sans-serif; color:#111; background:var(--bg); line-height:1.5; margin:0}
+.wrap{max-width:var(--wrap); margin:0 auto; padding:20px}
+.site-header{border-bottom:1px solid #eee; background:#fafafa}
+.site-header .wrap{display:flex; gap:20px; align-items:center}
+.logo{font-weight:700; text-decoration:none; color:var(--accent)}
+.breadcrumbs{color:var(--muted); font-size:0.95rem}
+
+.page-grid{display:grid; grid-template-columns:220px 1fr; gap:24px; align-items:start; padding-top:18px}
+.toc{position:sticky; top:18px}
+.toc h2{font-size:1rem; margin:0 0 8px}
+.toc ul{list-style:none; padding:0; margin:0}
+.toc li{margin:6px 0}
+.toc a{color:var(--accent); text-decoration:none}
+
+.content{min-width:0}
+.hero{display:flex; gap:20px; align-items:center}
+.hero-media img{width:240px; height:240px; object-fit:cover; border-radius:8px}
+.hero-meta{flex:1}
+.hero-meta h1{margin:0 0 6px}
+.lead{color:var(--muted); margin-top:6px}
+.action-row{display:flex; gap:10px; margin-top:12px}
+.btn{display:inline-block; padding:8px 12px; border-radius:6px; border:1px solid #ddd; background:#fff; cursor:pointer}
+.btn-primary{background:var(--accent); color:#fff; border-color:transparent}
+
+.card{background:var(--card); padding:14px; border-radius:var(--radius); margin-top:18px}
+.stats-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:8px}
+.stats-grid dt{font-weight:700}
+
+.recipe{display:flex; gap:12px; align-items:flex-start}
+.recipe-img{width:96px; height:96px; object-fit:cover; border-radius:6px}
+.code{background:#fff; padding:8px; border-radius:6px; border:1px solid #e6e6e6; overflow:auto}
+
+.gallery-grid{display:flex; gap:10px; flex-wrap:wrap}
+.gallery-grid img{width:160px; height:90px; object-fit:cover; border-radius:6px}
+
+.page-footer{margin:20px 0 60px; color:var(--muted); font-size:0.95rem}
+
+/* レスポンシブ */
+@media (max-width:900px){
+  .page-grid{grid-template-columns:1fr}
+  .toc{order:2; position:relative; top:auto}
+  .hero{flex-direction:column; align-items:flex-start}
+  .hero-media img{width:100%; height:auto}
+}
+
+/* 印刷時: 目次・ボタンを非表示にして本文を優先 */
+@media print{
+  .toc, .action-row, .btn, .site-header{display:none}
+  .wrap{padding:0}
+}

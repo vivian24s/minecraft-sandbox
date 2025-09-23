@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ブロック解説テンプレート — Minecraft 攻略</title>
+  <link rel="stylesheet" href="block-page.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="#">Minecraft 攻略サイト</a>
+      <nav class="breadcrumbs">トップ ＞ ブロック ＞ <span id="crumb-name">（ブロック名）</span></nav>
+    </div>
+  </header>
+
+  <main class="wrap page-grid">
+    <aside class="toc" aria-label="目次">
+      <h2>このページ</h2>
+      <nav>
+        <ul>
+          <li><a href="#overview">概要</a></li>
+          <li><a href="#stats">特徴 / ステータス</a></li>
+          <li><a href="#drops">ドロップ</a></li>
+          <li><a href="#crafting">作業台・作成法</a></li>
+          <li><a href="#usage">使い道・豆知識</a></li>
+          <li><a href="#behavior">振る舞い / コマンド</a></li>
+          <li><a href="#gallery">ギャラリー</a></li>
+          <li><a href="#technicals">技術情報</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <article class="content">
+      <section class="hero" id="overview">
+        <div class="hero-media">
+          <img id="block-image" src="https://via.placeholder.com/400" alt="ブロックの画像">
+        </div>
+        <div class="hero-meta">
+          <h1 id="block-name">ブロック名（例: 樹脂レンガ）</h1>
+          <p class="sub">カテゴリ: 建築ブロック / レア度: 普通</p>
+          <p class="lead">ここに1〜2行の要約を入れてください。どんな場面で役に立つか、見た目の特徴など。</p>
+          <div class="action-row">
+            <a class="btn btn-primary" href="#crafting">作成法を見る</a>
+            <button class="btn" id="copy-name" data-copy="ブロック名">名前をコピー</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="stats" class="card">
+        <h2>特徴 / ステータス</h2>
+        <dl class="stats-grid">
+          <div>
+            <dt>硬さ</dt>
+            <dd>2.0</dd>
+          </div>
+          <div>
+            <dt>耐爆発性</dt>
+            <dd>6</dd>
+          </div>
+          <div>
+            <dt>光源</dt>
+            <dd>0</dd>
+          </div>
+          <div>
+            <dt>ツール</dt>
+            <dd>シャベル/ツルハシ</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="drops" class="card">
+        <h2>ドロップ</h2>
+        <p>壊したときのドロップや条件を箇条書きで書きます。</p>
+        <ul>
+          <li>通常: ブロック本体</li>
+          <li>破壊ツールのエンチャントで変化: シルクタッチでそのまま回収</li>
+        </ul>
+      </section>
+
+      <section id="crafting" class="card">
+        <h2>作成法 / レシピ</h2>
+        <div class="recipe">
+          <img class="recipe-img" src="https://via.placeholder.com/120" alt="レシピ画像">
+          <div class="recipe-body">
+            <p>作業台でのレシピやかまどなど、手順を記載します。</p>
+            <pre class="code">/give @p minecraft:example_block 1</pre>
+            <button class="btn" data-copy="/give @p minecraft:example_block 1">コマンドをコピー</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="usage" class="card">
+        <h2>使い道・豆知識</h2>
+        <p>建築での見栄え、赤石回路との相性、自然生成情報などを説明します。</p>
+      </section>
+
+      <section id="behavior" class="card">
+        <h2>振る舞い / 注意点</h2>
+        <p>アップデートでの変更点やパッチノートの要約、特殊な挙動を記載。</p>
+      </section>
+
+      <section id="gallery" class="card">
+        <h2>ギャラリー</h2>
+        <div class="gallery-grid">
+          <img src="https://via.placeholder.com/160" alt="ギャラリー1">
+          <img src="https://via.placeholder.com/160" alt="ギャラリー2">
+          <img src="https://via.placeholder.com/160" alt="ギャラリー3">
+        </div>
+      </section>
+
+      <section id="technicals" class="card">
+        <h2>技術情報</h2>
+        <ul>
+          <li>ブロックID: <code>minecraft:example_block</code></li>
+          <li>データ値 (1.20+): JSON/nbt 例</li>
+          <li>タグ: <code>#minecraft:stone</code></li>
+        </ul>
+      </section>
+
+      <footer class="page-footer">
+        <p>このページはテンプレートです。内容は編集して運用してください。</p>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    // 軽いUI補助: コピー、アンカーのスムーズスクロール
+    document.addEventListener('click', function(e){
+      const t = e.target;
+      if(t.matches('[data-copy]')){
+        const text = t.getAttribute('data-copy');
+        navigator.clipboard?.writeText(text).then(()=>{
+          const old = t.textContent;
+          t.textContent = 'コピーしました';
+          setTimeout(()=> t.textContent = old, 1500);
+        });
+      }
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(ev){
+        const id = this.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el){ ev.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+      });
+    });
+  </script>
+</body>
+</html>

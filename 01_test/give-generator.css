@@ -1,0 +1,229 @@
+/* give-generator.css
+   Design mock for a /give command generator (width 752px)
+*/
+
+:root{
+  --width: 1200px;
+  --accent: #0b61d9; /* blue */
+  --muted: #6b7280;
+  --bg: #fff;
+  --card: #f8fbff;
+}
+
+html,body{height:100%;}
+body{
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "ヒラギノ角ゴ ProN W3", "Noto Sans JP", "Yu Gothic", sans-serif;
+  background: #eef6ff;
+  color: #081221;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:40px 16px;
+}
+
+.wrap{
+  width:var(--width);
+  background: linear-gradient(180deg,#ffffff,#fbfdff);
+  border-radius:10px;
+  box-shadow:0 8px 30px rgba(16,24,40,0.08);
+  padding:24px;
+}
+
+.hero h1{
+  margin:0 0 6px 0;
+  font-size:20px;
+}
+.hero .subtitle{
+  margin:0 0 18px 0;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.panel-content{
+  display:grid;
+  grid-template-columns: 400px 1fr;
+  grid-template-rows: auto auto 1fr;
+  gap:4px;
+  align-items:start;
+}
+
+@media (max-width: 900px){
+  .panel-content{ display:block }
+}
+
+.section{background:transparent;padding:6px 0}
+.section-title{margin:0 0 8px 0;font-size:14px;color:#071833}
+.preview{background:#0b1720;color:#fff;padding:12px;border-radius:8px;white-space:pre-wrap;font-family:monospace}
+
+
+/* ========== ========== */
+/* グリッド               */
+/* ========== ========== */
+/* グリッド */
+.basic-grid{
+  display:inline-grid; /* allow grids to sit side-by-side when space permits */
+  vertical-align:top;
+  gap:1px;
+  align-items:start;
+  margin-right:2px; /* spacing between grids */
+  margin-bottom:6px; /* spacing between grids */
+}
+/* グリッド - ラベル */
+.basic-grid .g-label{
+  background: #DDEBF7;
+  padding:0 6px;
+  border-radius:0px;
+  font-size:12px;
+  height:32px;
+  display:inline-flex;
+  align-items:center;
+}
+
+/* グリッド - サブラベル */
+.basic-grid .g-label--sub{
+  background: ghostwhite;
+  padding:0 6px;
+  border-radius:0px;
+  font-size:12px;
+  height:32px;
+  display:inline-flex;
+  align-items:center;
+}
+/* グリッド - コントロール */
+.basic-grid .g-control{
+  font-size:12px;
+  height:32px;
+  display:flex;
+  align-items:center;
+}
+
+/* グリッド - ノート */
+.basic-grid .g-note{
+  background: transparent;
+  padding:0 6px;
+  font-size:12px;
+  color:var(--muted);
+  height:auto;
+  display:block;
+  align-self:center;
+}
+
+/* グリッド - フル幅ノート */
+.basic-grid .g-note--full{
+  grid-column: 1 / -1;
+  padding:4px 6px;
+}
+
+/* グリッド - 入力欄、セレクトボックス、テキストエリア */
+.basic-grid .g-control input,
+.basic-grid .g-control button,
+.basic-grid .g-control select{
+  width:100%;
+  height:32px;
+  border-radius:0;
+  padding:0 6px;
+  box-sizing:border-box;
+  font-size:12px;
+}
+
+/* グリッド - 列数バリエーション */
+.basic-grid.cols-2{grid-template-columns:145px 250px}
+
+/* グリッド - 縦スクロール */
+.components-scroll{ max-height:500px; overflow:auto; padding-right:6px; position:relative; isolation:isolate }
+.components-scroll::-webkit-scrollbar{ width:10px }
+.components-scroll::-webkit-scrollbar-thumb{ background:rgba(11,61,97,0.12); border-radius:6px }
+
+/* グリッド - 縦スクロールのヘッダー */
+.components-scroll .components-header{ display: contents }
+.components-scroll .components-header .g-label{
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 12; /* higher to cover active rows */
+}
+
+/* Make sure the first data row is not hidden behind the sticky header in browsers that
+   treat grid rows differently: add a small top padding equal to header height. */
+.components-scroll > .basic-grid { padding-top: 0px; }
+
+
+
+
+
+
+
+
+
+
+
+/* ？？？ */
+
+.form{display:block;}
+.row{margin-bottom:12px;}
+.label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:600}
+
+.input, .select{
+  width:100%;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid rgba(16,24,40,0.08);
+  background:#fff;
+  font-size:14px;
+  box-sizing:border-box;
+}
+
+.two-up{display:flex;gap:12px}
+.two-up > div{flex:1}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{
+  background:#fff;border:1px solid rgba(16,24,40,0.06);padding:6px 10px;border-radius:999px;font-size:13px;cursor:pointer;
+}
+
+.opts{display:flex;gap:12px}
+.opt{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+
+.preview{background:#0b1720;color:#fff;padding:12px;border-radius:8px;white-space:pre-wrap;font-family:monospace}
+.preview code{display:block}
+
+.actions{display:flex;gap:12px;justify-content:flex-end}
+.btn{padding:10px 14px;border-radius:8px;border:1px solid rgba(16,24,40,0.06);background:#fff;cursor:pointer}
+.btn.primary{background:var(--accent);color:#fff;border:none}
+
+
+
+
+/* ========== ========== */
+/* component detail toggles */
+/* ========== ========== */
+.component-details .detail{ display:none }
+.component-details .detail.active{ display:block }
+
+.comp-btn{
+  display:block;
+  width:100%;
+  text-align:left;
+  background:none;
+  border:0;
+  padding:6px 4px;
+  cursor:pointer;
+  font:inherit;
+}
+.comp-btn:hover{ background: rgba(0,0,0,0.03); }
+.comp-btn.active{
+  background: var(--accent);
+  color: #fff;
+  font-weight:700;
+  box-shadow: 0 6px 18px rgba(11,97,217,0.18);
+  border-radius:6px;
+}
+
+.comp-btn:focus-visible{
+  outline: 3px solid rgba(11,97,217,0.18);
+  outline-offset: 2px;
+}
+
+.basic-grid .g-control > .comp-btn{ width:100% }
+
+

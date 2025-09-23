@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>アイテム・ブロック一覧表</title>
+  <link rel="stylesheet" href="block-status-table.css">
+</head>
+<body>
+  <main class="wrap">
+    <h1>アイテム / ブロック ステータス一覧</h1>
+
+    <div class="controls">
+      <input id="filter" placeholder="検索: 名前・英名・ID を入力" />
+      <button id="export">CSV エクスポート</button>
+    </div>
+
+    <div class="table-wrap">
+      <table id="item-table">
+        <thead>
+          <tr>
+            <th data-key="name">名前</th>
+            <th data-key="ename">英名</th>
+            <th data-key="id">ID</th>
+            <th data-key="category">カテゴリ</th>
+            <th data-key="rarity">希少度</th>
+            <th data-key="stack">スタック</th>
+            <th data-key="respawn">再生</th>
+            <th data-key="acquire">主な取得方法</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>樹脂レンガ</td>
+            <td>Resin Brick</td>
+            <td>minecraft:resin_brick</td>
+            <td>建築ブロック</td>
+            <td>普通</td>
+            <td>64</td>
+            <td>不可</td>
+            <td>クラフト、建築生成</td>
+          </tr>
+          <tr>
+            <td>輝く石</td>
+            <td>Glowstone</td>
+            <td>minecraft:glowstone</td>
+            <td>光源</td>
+            <td>レア</td>
+            <td>64</td>
+            <td>不可</td>
+            <td>採掘、ネザーで生成</td>
+          </tr>
+          <tr>
+            <td>例のアイテム</td>
+            <td>Example Item</td>
+            <td>minecraft:example_item</td>
+            <td>素材</td>
+            <td>稀</td>
+            <td>16</td>
+            <td>可能</td>
+            <td>ドロップ、交易</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note">この表はテンプレートです。CSV やマークダウンでの出力も可能です。列をクリックすると昇順/降順でソートします。</p>
+  </main>
+
+  <script>
+    // シンプルなテーブル操作: フィルター、列ソート、CSV出力
+    const table = document.getElementById('item-table');
+    const tbody = table.tBodies[0];
+
+    // ソート
+    Array.from(table.tHead.querySelectorAll('th')).forEach(th=>{
+      th.style.cursor='pointer';
+      let asc = true;
+      th.addEventListener('click', ()=>{
+        const idx = Array.from(th.parentNode.children).indexOf(th);
+        const rows = Array.from(tbody.rows);
+        rows.sort((a,b)=>{
+          const aText = a.cells[idx].textContent.trim();
+          const bText = b.cells[idx].textContent.trim();
+          return asc ? aText.localeCompare(bText, 'ja') : bText.localeCompare(aText,'ja');
+        });
+        asc = !asc;
+        rows.forEach(r=> tbody.appendChild(r));
+      });
+    });
+
+    // フィルター
+    document.getElementById('filter').addEventListener('input', e=>{
+      const q = e.target.value.trim().toLowerCase();
+      Array.from(tbody.rows).forEach(r=>{
+        const text = r.textContent.toLowerCase();
+        r.style.display = q === '' || text.includes(q) ? '' : 'none';
+      });
+    });
+
+    // CSV 出力
+    document.getElementById('export').addEventListener('click', ()=>{
+      const rows = [
+        Array.from(table.tHead.rows[0].cells).map(c=>c.textContent.trim()),
+        ...Array.from(tbody.rows).map(r=>Array.from(r.cells).map(c=>c.textContent.trim()))
+      ];
+      const csv = rows.map(r=>r.map(cell=>'"'+cell.replace(/"/g,'""')+'"').join(',')).join('\n');
+      const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'minecraft-items.csv'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    // モバイル用: 各 td にヘッダ名を data-label に設定
+    (function injectLabels(){
+      const headers = Array.from(table.tHead.rows[0].cells).map(th=>th.textContent.trim());
+      Array.from(tbody.rows).forEach(row=>{
+        Array.from(row.cells).forEach((cell, i)=>{
+          cell.setAttribute('data-label', headers[i] || '');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
