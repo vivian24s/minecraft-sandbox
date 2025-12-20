@@ -1,0 +1,526 @@
+/* アイテム/ブロック個別ページテンプレート CSS */
+
+/* カテゴリ756（所持品）限定でSWELL標準要素の非表示 */
+.category-756 .p-articleHead,
+.category-756 .p-articleMetas,
+.category-756 .p-articleThumb,
+.category-756 .c-postTitle {
+    display: none !important;
+}
+
+.category-756 .post_content {
+  margin-top: 0 !important;
+}
+
+/* ベースリセット */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic Medium', 'Meiryo', sans-serif;
+    line-height: 1.7;
+    color: #333;
+    background-color: #f8f9fa;
+    font-size: 14px;
+}
+
+/* パンくずリスト */
+.breadcrumb {
+    background: #fff;
+    border-bottom: 1px solid #e9ecef;
+    padding: 0.75rem 1rem;
+}
+
+.breadcrumb ol {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.breadcrumb li {
+    display: flex;
+    align-items: center;
+}
+
+.breadcrumb li:not(:last-child)::after {
+    content: '›';
+    margin-left: 0.5rem;
+    color: #6c757d;
+}
+
+.breadcrumb a {
+    color: #007bff;
+    text-decoration: none;
+    font-size: 0.875rem;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.breadcrumb [aria-current="page"] {
+    color: #6c757d;
+    font-size: 0.875rem;
+}
+
+/* メインコンテンツ */
+.item-page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0.5rem 1rem 2rem 1rem;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* アイテムヘッダー */
+.item-header {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 0.5rem;
+    margin: 0;
+    box-shadow: 
+        0 4px 12px rgba(0, 0, 0, 0.1),
+        0 2px 4px rgba(0, 0, 0, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.0rem;
+    align-items: center;
+    position: relative;
+}
+
+.item-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+    border-radius: 12px 12px 0 0;
+}
+
+.item-icon {
+    background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+    border-radius: 8px;
+    padding: 8px;
+    box-shadow: 
+        0 2px 8px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.item-icon img {
+    width: 64px;
+    height: 64px;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+    display: block;
+}
+
+.item-title .item-name {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: #2c3e50;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.item-id {
+    font-family: 'Courier New', monospace;
+    color: #6c757d;
+    font-size: 0.875rem;
+    margin-bottom: 0.75rem;
+}
+
+.item-category {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.category-tag {
+    padding: 0.25rem 0.75rem;
+    border-radius: 16px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.category-tag.java {
+    background: #cce5ff;
+    color: #004085;
+}
+
+.category-tag.bedrock {
+    background: #d4edda;
+    color: #155724;
+}
+
+/* セクション共通 */
+section {
+    margin-bottom: 2.5rem;
+}
+
+section h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #2c3e50;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 0.5rem;
+}
+
+section h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+    color: #34495e;
+}
+
+/* 基本情報カード・各種info-card */
+.basic-info .info-card,
+.obtain-methods .info-card,
+.usage .info-card,
+.related-items .info-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 1rem;
+}
+
+.basic-info .info-card:last-child,
+.obtain-methods .info-card:last-child,
+.usage .info-card:last-child,
+.related-items .info-card:last-child {
+    margin-bottom: 0;
+}
+
+.basic-info .info-card h3,
+.obtain-methods .info-card h3,
+.usage .info-card h3,
+.related-items .info-card h3 {
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e9ecef;
+    color: #495057;
+    font-size: 1rem;
+}
+
+.info-list {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 0.75rem 1rem;
+    align-items: center;
+}
+
+.info-list dt {
+    font-weight: 600;
+    color: #495057;
+    text-align: right;
+}
+
+.info-list dd {
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+/* レシピカード */
+.recipe-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 1.5rem;
+}
+
+.recipe-grid {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1rem 0;
+    justify-content: center;
+}
+
+.recipe-items {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: #8B4513;
+    padding: 4px;
+    border-radius: 4px;
+}
+
+.recipe-items img,
+.recipe-items .empty {
+    width: 40px;
+    height: 40px;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+    background: #C8A882;
+    border: 1px solid #8B4513;
+}
+
+.recipe-items .empty {
+    background: #F4E4BC;
+}
+
+.recipe-arrow {
+    font-size: 1.5rem;
+    color: #6c757d;
+    font-weight: bold;
+}
+
+.recipe-result img {
+    width: 48px;
+    height: 48px;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+.recipe-materials {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e9ecef;
+}
+
+.recipe-materials dt {
+    font-weight: 600;
+    color: #495057;
+}
+
+.recipe-materials dd {
+    color: #2c3e50;
+}
+
+/* その他の入手方法 */
+.other-methods {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.other-methods ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.other-methods li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f8f9fa;
+}
+
+.other-methods li:last-child {
+    border-bottom: none;
+}
+
+/* 使い方セクション */
+.usage-content {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.usage-content ul {
+    margin-top: 0.75rem;
+    padding-left: 1.5rem;
+}
+
+.usage-content li {
+    margin-bottom: 0.25rem;
+}
+
+/* エンチャントカード */
+.enchant-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+.enchant-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.25rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border-left: 4px solid #3498db;
+}
+
+.enchant-card h3 {
+    margin-bottom: 1rem;
+}
+
+.enchant-card h3 a {
+    color: #2c3e50;
+    text-decoration: none;
+}
+
+.enchant-card h3 a:hover {
+    color: #3498db;
+    text-decoration: underline;
+}
+
+.enchant-details {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 0.5rem;
+    align-items: start;
+}
+
+.enchant-details dt {
+    font-weight: 600;
+    color: #495057;
+    font-size: 0.875rem;
+}
+
+.enchant-details dd {
+    color: #2c3e50;
+    font-size: 0.875rem;
+}
+
+/* 関連アイテム */
+.related-items {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+}
+
+.related-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #2c3e50;
+    transition: all 0.2s ease;
+}
+
+.related-item:hover {
+    background: #f8f9fa;
+    border-color: #3498db;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.related-item img {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 0.5rem;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+.related-item span {
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+/* フッター */
+.item-footer {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid #e9ecef;
+    color: #6c757d;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 768px) {
+    body {
+        font-size: 12.6px;
+    }
+    
+    .item-page {
+        padding: 1rem 0.75rem;
+    }
+    
+    .item-header {
+        padding: 0.5rem;
+    }
+    
+    .item-title h1 {
+        font-size: 1.5rem;
+    }
+    
+    .info-list {
+        grid-template-columns: 100px 1fr;
+        gap: 0.5rem;
+    }
+    
+    .info-list dt {
+        text-align: left;
+        font-size: 0.875rem;
+    }
+    
+    .recipe-grid {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    .recipe-items img,
+    .recipe-items .empty {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .recipe-result img {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .enchant-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .related-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .breadcrumb {
+        padding: 0.5rem 0.75rem;
+    }
+    
+    .breadcrumb ol {
+        font-size: 0.75rem;
+    }
+    
+    .item-header {
+        padding: 0.5rem;
+    }
+    
+    .item-title h1 {
+        font-size: 1.25rem;
+    }
+    
+    .recipe-materials {
+        grid-template-columns: 1fr;
+    }
+    
+    .enchant-details {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+    }
+}

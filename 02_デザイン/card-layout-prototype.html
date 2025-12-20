@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CommandCrafter - カード形式レイアウト</title>
+    <link rel="stylesheet" href="card-layout-prototype.css">
+</head>
+<body>
+    <div class="container">
+        <header class="site-header">
+            <h1 class="site-title">CommandCrafter</h1>
+            <p class="site-subtitle">Minecraft Command Generator Tools</p>
+        </header>
+
+        <main class="main-content">
+            <!-- メインツールセクション -->
+            <section class="tools-section">
+                <h2 class="section-title">Command Generators</h2>
+                <div class="card-grid">
+                    <div class="tool-card featured">
+                        <div class="card-header">
+                            <div class="tool-icon">📦</div>
+                            <h3 class="tool-title">/give Generator</h3>
+                            <span class="tool-badge">Popular</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="tool-description">Generate custom /give commands with advanced NBT data, enchantments, and item modifications.</p>
+                            <div class="tool-features">
+                                <span class="feature-tag">NBT Editor</span>
+                                <span class="feature-tag">Enchantments</span>
+                                <span class="feature-tag">Custom Names</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-primary">Generate Command</button>
+                            <span class="usage-count">12.5k uses</span>
+                        </div>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="card-header">
+                            <div class="tool-icon">🧟</div>
+                            <h3 class="tool-title">/summon Generator</h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="tool-description">Create custom entities with specific attributes, equipment, and behaviors.</p>
+                            <div class="tool-features">
+                                <span class="feature-tag">Entity NBT</span>
+                                <span class="feature-tag">Equipment</span>
+                                <span class="feature-tag">AI Settings</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-secondary">Generate Command</button>
+                            <span class="usage-count">8.2k uses</span>
+                        </div>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="card-header">
+                            <div class="tool-icon">✨</div>
+                            <h3 class="tool-title">/effect Generator</h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="tool-description">Apply status effects with custom duration, amplification, and particle settings.</p>
+                            <div class="tool-features">
+                                <span class="feature-tag">Duration</span>
+                                <span class="feature-tag">Amplifier</span>
+                                <span class="feature-tag">Particles</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-secondary">Generate Command</button>
+                            <span class="usage-count">6.1k uses</span>
+                        </div>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="card-header">
+                            <div class="tool-icon">⚔️</div>
+                            <h3 class="tool-title">/enchant Generator</h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="tool-description">Add enchantments to items with custom levels and compatibility checking.</p>
+                            <div class="tool-features">
+                                <span class="feature-tag">All Enchants</span>
+                                <span class="feature-tag">Level Control</span>
+                                <span class="feature-tag">Compatibility</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-secondary">Generate Command</button>
+                            <span class="usage-count">4.8k uses</span>
+                        </div>
+                    </div>
+
+                    <div class="tool-card coming-soon">
+                        <div class="card-header">
+                            <div class="tool-icon">🌍</div>
+                            <h3 class="tool-title">/fill Generator</h3>
+                            <span class="tool-badge">Coming Soon</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="tool-description">Fill areas with blocks, replace patterns, and create complex structures.</p>
+                            <div class="tool-features">
+                                <span class="feature-tag">Area Selection</span>
+                                <span class="feature-tag">Block States</span>
+                                <span class="feature-tag">Patterns</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-disabled" disabled>Coming Soon</button>
+                            <span class="usage-count">--</span>
+                        </div>
+                    </div>
+
+                    <div class="tool-card coming-soon">
+                        <div class="card-header">
+                            <div class="tool-icon">📍</div>
+                            <h3 class="tool-title">/tp Generator</h3>
+                            <span class="tool-badge">Coming Soon</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="tool-description">Teleport players and entities with precise coordinates and rotation.</p>
+                            <div class="tool-features">
+                                <span class="feature-tag">Coordinates</span>
+                                <span class="feature-tag">Rotation</span>
+                                <span class="feature-tag">Targets</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-disabled" disabled>Coming Soon</button>
+                            <span class="usage-count">--</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- リファレンスセクション -->
+            <section class="reference-section">
+                <h2 class="section-title">Reference Lists</h2>
+                <div class="card-grid">
+                    <div class="reference-card">
+                        <div class="card-header">
+                            <div class="ref-icon">🧱</div>
+                            <h3 class="ref-title">Blocks & Items</h3>
+                            <span class="ref-count">1,200+ items</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="ref-description">Complete list of all Minecraft blocks and items with IDs and properties.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-outline">Browse List</button>
+                        </div>
+                    </div>
+
+                    <div class="reference-card">
+                        <div class="card-header">
+                            <div class="ref-icon">🐲</div>
+                            <h3 class="ref-title">Entities & Mobs</h3>
+                            <span class="ref-count">70+ entities</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="ref-description">All spawnable entities with stats, behaviors, and NBT data.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-outline">Browse List</button>
+                        </div>
+                    </div>
+
+                    <div class="reference-card">
+                        <div class="card-header">
+                            <div class="ref-icon">🧪</div>
+                            <h3 class="ref-title">Effects & Potions</h3>
+                            <span class="ref-count">30+ effects</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="ref-description">Status effects and potion recipes with detailed information.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-outline">Browse List</button>
+                        </div>
+                    </div>
+
+                    <div class="reference-card">
+                        <div class="card-header">
+                            <div class="ref-icon">✨</div>
+                            <h3 class="ref-title">Enchantments</h3>
+                            <span class="ref-count">40+ enchants</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="ref-description">All enchantments with levels, compatibility, and item restrictions.</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-outline">Browse List</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 統計情報セクション -->
+            <section class="stats-section">
+                <h2 class="section-title">Usage Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">127,450</div>
+                        <div class="stat-label">Commands Generated</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">23,891</div>
+                        <div class="stat-label">Active Users</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">98.7%</div>
+                        <div class="stat-label">Success Rate</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">4.8★</div>
+                        <div class="stat-label">User Rating</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>CommandCrafter</h4>
+                    <p>The ultimate Minecraft command generation platform.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Tools</h4>
+                    <ul>
+                        <li><a href="/give">/give Generator</a></li>
+                        <li><a href="/summon">/summon Generator</a></li>
+                        <li><a href="/effect">/effect Generator</a></li>
+                        <li><a href="/enchant">/enchant Generator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="/blocks">Blocks & Items</a></li>
+                        <li><a href="/mobs">Entities & Mobs</a></li>
+                        <li><a href="/effects">Effects & Potions</a></li>
+                        <li><a href="/tutorials">Tutorials</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="/discord">Discord</a></li>
+                        <li><a href="/reddit">Reddit</a></li>
+                        <li><a href="/github">GitHub</a></li>
+                        <li><a href="/contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 CommandCrafter.net - All rights reserved</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

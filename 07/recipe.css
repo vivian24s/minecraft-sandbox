@@ -1,0 +1,168 @@
+/* 折りたたみ可能な情報行: 行単位で表示/非表示 */
+/* デフォルトは非表示。.open を付けると行全体を表示する */
+.table-recipe-body{display:flex;width:100%;margin-bottom:2px;align-items:center}
+.table-recipe-body .table-recipe-body-key{display:none;align-items:center;gap:8px;width:67px}
+.table-recipe-body.open .table-recipe-body-key{display:flex}
+.table-recipe-body .table-recipe-body-value{display:none;flex:1}
+.table-recipe-body.open .table-recipe-body-value{display:block}
+.table-recipe-body.open{background:transparent}
+
+/* ヘッダークリックでまとめて開閉する動作用スタイル */
+
+.table-recipe-header{cursor:pointer}
+.table-recipe-header:focus{outline:2px solid #dbeafe;outline-offset:2px}
+.table-recipe-header .table-recipe-header-value-name a{pointer-events:none}
+
+/* 開閉状態マーク */
+.table-recipe-header{position:relative}
+.table-recipe-header::after{
+  content: "▸";
+  position:absolute;
+  right:16px;
+  top:50%;
+  transform:translateY(-50%) rotate(0deg);
+  color:#6b7280;
+  font-size:18px;
+  line-height:1;
+  transition:color .18s ease, transform .18s ease, font-size .12s ease;
+}
+.table-recipe.expanded .table-recipe-header::after{color:#4472C4;transform:translateY(-50%) rotate(90deg);font-size:20px}
+/* ================================================================================ */
+/* タイトル：レシピテーブル
+/* 用途　　：レシピ一覧、エンチャント一覧、ポーション一覧などで使用
+/* 備考　　：
+/* ================================================================================ */
+/* 全体 */
+.table-recipe {
+  border: 1px solid black;
+  /*margin-bottom: 0;*/
+  padding: 1px;
+  max-width: 400px;
+}
+
+/* 連続する .table-recipe 同士だけ margin を打ち消す */
+.table-recipe + .table-recipe {
+  margin-top: -29px;
+}
+
+/* 列 */
+.table-recipe-body,.table-recipe-header,.table-recipe-footer {
+	display:flex;
+	width:100%;
+	margin-bottom:2px;
+}
+
+/* ヘッダー - キー */
+.table-recipe-header-key {
+	float: left;
+	width:80px;
+	margin-right:2px;
+}
+.table-recipe-header-key img{
+	width:100%;
+}
+
+/* ヘッダー - バリュー */
+.table-recipe-header-value {
+	width:100%;
+}
+.table-recipe-header-value-name{
+	font-size:130%;
+	font-weight:bold;
+}
+.table-recipe-header-value-id{
+	font-size:90%;
+}
+
+/* ボディー - キー */
+.table-recipe-body-key {
+  float: left;
+  width:67px;
+  margin-right:2px;
+  display:none;
+}
+
+/* ボディー - バリュー */
+.table-recipe-body-value {
+	width:100%;
+}
+
+.table-recipe-body-value p{
+	display:none;
+}
+
+span.recipe-title {
+	display: inline-block;
+    background: #4472C4;
+    color: white;
+    border-radius: 5px;
+    text-align: center;
+    width: 100%;
+}
+
+/* ======================================== */
+/* タイトル：ツールチップ
+/* 用途　　：
+/* 備考　　：
+/* ======================================== */
+/* ツールチップ本体のスタイル */
+.tooltip {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+/* ツールチップの内容（非表示時） */
+.tooltip .tooltip-content {
+  display: none;
+  position: absolute;
+  top: 130%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #333;
+  color: #fff;
+  padding: 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  z-index: 9999;
+  max-width: 90vw;
+  overflow-wrap: break-word;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+/* ツールチップの内容（表示時） */
+.tooltip.active .tooltip-content {
+  display: block;
+}
+
+/* リンクごとのスタイル */
+.tooltip .tooltip-content a {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  margin: 4px 0;
+}
+
+/* ツールチップ内アイコン画像 */
+.tooltip .tooltip-content a img {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+/* オプション：ツールチップの最低幅設定 */
+.tooltip-content {
+  white-space: nowrap;
+  min-width: 300px;
+}
+
+/* オプション：リンク設定 */
+.tooltip .tooltip-content a {
+  display: block;
+  color: #00ccff; /* お好みの色に変更できます */
+  text-decoration: underline; /* 下線を表示 */
+  margin: 4px 0;
+  font-weight: bold; /* もし少し太くしたい場合 */
+}

@@ -1,0 +1,28 @@
+/* 横スクロール枠 */
+.mc-gen-chart{
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* 実サイズ(800px)は inner が持つ */
+.mc-gen-chart__inner{
+  width: 800px;     /* ← ここが横幅 */
+  height: 400px;    /* ← 高さもここ */
+  position: relative;
+}
+
+/* canvas は親にフィットさせる（ズレを作らない） */
+.mc-gen-chart__inner canvas{
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* エラー表示 */
+.mc-gen-chart__error{
+  padding: 12px;
+  border: 1px solid #ddd;
+  background: #fafafa;
+  font-size: 14px;
+}

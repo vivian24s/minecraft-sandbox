@@ -1,0 +1,16 @@
+.mc-gen-chart{
+  width: 100%;
+  height: 280px;   /* ← 一括調整はここだけ */
+  position: relative;
+}
+
+@media (max-width: 768px){
+  .mc-gen-chart{ height: 220px; }
+}
+
+.mc-gen-chart__error{
+  padding: 12px;
+  border: 1px solid #ddd;
+  background: #fafafa;
+  font-size: 14px;
+}
